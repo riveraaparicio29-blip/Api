@@ -1,0 +1,7 @@
+{
+  "name": "HttpClientApiApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
