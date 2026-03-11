@@ -1,20 +1,61 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Blank
+      Películas Populares
     </ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      [(ngModel)]="searchQuery"
+      (ionInput)="searchMovies()"
+      placeholder="Buscar películas..."
+      debounce="500">
+    </ion-searchbar>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  @if (isLoading) {
+    <ion-list>
+      @for (item of [1,2,3,4,5]; track item) {
+        <ion-item>
+          <ion-avatar slot="start">
+            <ion-skeleton-text animated style="width: 40px; height: 40px;"></ion-skeleton-text>
+          </ion-avatar>
+          <ion-label>
+            <h2><ion-skeleton-text animated style="width: 60%"></ion-skeleton-text></h2>
+            <p><ion-skeleton-text animated style="width: 80%"></ion-skeleton-text></p>
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  } @else {
+    <ion-list>
+      @for (movie of movies; track movie.id) {
+        <ion-item [routerLink]="['/details', movie.id]">
+          <ion-avatar slot="start">
+            @if (movie.poster_path) {
+              <img [src]="imageBaseUrl + movie.poster_path" [alt]="movie.title">
+            } @else {
+              <div style="width: 40px; height: 40px; background: #ccc; border-radius: 8px;"></div>
+            }
+          </ion-avatar>
+          <ion-label>
+            <h2>{{ movie.title }}</h2>
+            <p>
+              <ion-badge color="warning">⭐ {{ movie.vote_average.toFixed(1) }}</ion-badge>
+              <span style="margin-left: 8px;">{{ movie.release_date | date:'yyyy' }}</span>
+            </p>
+            <p>{{ movie.overview | slice:0:100 }}...</p>
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+    <ion-infinite-scroll (ionInfinite)="loadMore($event)">
+      <ion-infinite-scroll-content
+        loadingText="Cargando más películas...">
+      </ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  }
 </ion-content>

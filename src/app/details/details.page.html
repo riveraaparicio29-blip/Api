@@ -1,0 +1,66 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Detalles</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (isLoading) {
+    <div class="ion-padding ion-text-center">
+      <p>Cargando detalles...</p>
+    </div>
+  } @else if (movie) {
+    <!-- Imagen de fondo -->
+    @if (movie.backdrop_path) {
+      <div class="backdrop-container">
+        <img [src]="imageBaseUrl + movie.backdrop_path" [alt]="movie.title">
+      </div>
+    }
+
+    <div class="ion-padding">
+      <!-- Título y puntuación -->
+      <h1>{{ movie.title }}</h1>
+      
+      <div class="movie-meta">
+        <ion-badge color="warning">⭐ {{ movie.vote_average.toFixed(1) }}</ion-badge>
+        <span class="release-date">{{ movie.release_date | date:'dd/MM/yyyy' }}</span>
+        <span class="runtime" *ngIf="movie.runtime">{{ movie.runtime }} min</span>
+      </div>
+
+      <!-- Géneros -->
+      <div class="genres">
+        @for (genre of movie.genres; track genre.id) {
+          <ion-badge color="primary">{{ genre.name }}</ion-badge>
+        }
+      </div>
+
+      <!-- Tagline -->
+      @if (movie.tagline) {
+        <p class="tagline">"{{ movie.tagline }}"</p>
+      }
+
+      <!-- Descripción -->
+      <h3>Sinopsis</h3>
+      <p>{{ movie.overview }}</p>
+
+      <!-- Información adicional -->
+      @if (movie.status) {
+        <p><strong>Estado:</strong> {{ movie.status }}</p>
+      }
+
+      @if (movie.homepage) {
+        <ion-button 
+          expand="block" 
+          href="{{ movie.homepage }}" 
+          target="_blank">
+          Visitar sitio web
+        </ion-button>
+      }
+    </div>
+  }
+</ion-content>
